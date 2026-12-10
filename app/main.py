@@ -1,4 +1,4 @@
-"""SearchLab - four retrieval methods over one small passage collection."""
+"""Rankwise - four retrieval methods over one small passage collection."""
 
 import json
 import os
@@ -15,7 +15,7 @@ DATA = os.path.join(BASE, "data")
 STATIC = os.path.join(BASE, "static")
 COMMIT = (os.environ.get("RENDER_GIT_COMMIT") or "dev")[:7]
 
-app = FastAPI(title="SearchLab", docs_url=None, redoc_url=None)
+app = FastAPI(title="Rankwise", docs_url=None, redoc_url=None)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 

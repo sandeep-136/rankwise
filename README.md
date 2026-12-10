@@ -1,4 +1,4 @@
-# SearchLab
+# Rankwise
 
 Four retrieval methods over the same 200 passages, written from scratch, with the metrics that show where each one wins and where it does not.
 
@@ -58,7 +58,7 @@ app/main.py         FastAPI app and JSON endpoints
 app/static/         the page (vanilla JS, no build step)
 app/data/docs.json  200 passages
 app/data/queries.json  20 queries with graded relevance
-tests/test_searchlab.py  16 tests
+tests/test_rankwise.py  16 tests
 ```
 
 A project by Sandeep Sagar.
