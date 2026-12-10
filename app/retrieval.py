@@ -125,7 +125,9 @@ class Index:
         """Reciprocal rank fusion of bm25 and lsa: ranks, not raw scores."""
         fused = np.zeros(self.n)
         for scores in (self.bm25_scores(query), self.lsa_scores(query)):
-            order = np.argsort(-scores)
+            # stable sort: equal scores keep document order, so the fusion is
+            # reproducible (the browser demo ranks ties the same way)
+            order = np.argsort(-scores, kind="stable")
             for rank, doc in enumerate(order):
                 fused[doc] += 1.0 / (k + rank + 1)
         return fused
@@ -140,7 +142,7 @@ class Index:
         if scorer is None:
             raise ValueError(f"unknown method {method!r}")
         scores = scorer(query)
-        order = np.argsort(-scores)[:top]
+        order = np.argsort(-scores, kind="stable")[:top]
         q_terms = set(tokenize(query))
         out = []
         for doc in order:

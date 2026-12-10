@@ -2,7 +2,7 @@
 
 Four retrieval methods over the same 200 passages, written from scratch, with the metrics that show where each one wins and where it does not.
 
-Live: https://searchlab.onrender.com (free hosting, so the first load after idle can take up to a minute)
+Live demo: https://portfolio-3d-pyzb.onrender.com/rankwise/ (static, runs in the browser, nothing to wake up)
 
 ## What it does
 
@@ -30,9 +30,18 @@ Corpus: 200 passages of about 340 characters each from a public-domain novel. Qu
 | TF-IDF | 0.478 | 0.581 | 0.567 | 11 / 20 |
 | BM25 | **0.487** | 0.579 | 0.567 | 12 / 20 |
 | LSA | 0.434 | 0.534 | 0.533 | 7 / 20 |
-| Hybrid | 0.468 | 0.546 | **0.575** | 8 / 20 |
+| Hybrid | **0.480** | 0.550 | **0.600** | 9 / 20 |
 
-BM25 has the best nDCG@10 and MRR, the hybrid has the best recall, and LSA is the weakest of the four here. Every method is below 0.5 nDCG@10: these passages are mostly dialogue, so a query describing a scene often shares few words with the passage that reports it. That gap is the interesting part, and it is the reason a real system would add stemming, phrase matching and a learned reranker.
+The hybrid has the best nDCG@10 and recall, BM25 the best MRR, and LSA is the weakest of the four here. Every method is below 0.5 nDCG@10: these passages are mostly dialogue, so a query describing a scene often shares few words with the passage that reports it. That gap is the interesting part, and it is the reason a real system would add stemming, phrase matching and a learned reranker.
+
+## The browser demo
+
+The live demo is a static copy of this page that runs the same four rankers in
+plain JavaScript over the same passages, queries and labels. It downloads a
+1.3 MB index (the LSA basis is the bulk of it), computes the benchmark in the
+browser, and compares its own numbers with the Python run shipped in the same
+file. Both sides use a stable sort so ties rank the same way; with the basis
+rounded to six decimals the two agree on every metric.
 
 ## What this does not claim
 
