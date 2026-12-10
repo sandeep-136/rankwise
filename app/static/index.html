@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SearchLab: four ways to rank the same passages</title>
+<meta name="description" content="TF-IDF, BM25, LSA and hybrid retrieval over 200 passages, compared with nDCG, MRR and recall on 20 labelled queries.">
+<link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header class="top"><div class="wrap">
+  <p class="tag">SEARCHLAB</p>
+  <h1>Four ways to rank the same passages</h1>
+  <p class="sub">A search index over 200 passages of a public-domain novel, with four rankers written from scratch. Ask something and see what each one puts first, then read how they score on 20 labelled queries.</p>
+</div></header>
+<main class="wrap">
+  <section class="panel">
+    <p class="lbl">Ask the collection</p>
+    <div class="row">
+      <input id="q" spellcheck="false" value="Darcy refuses to dance with Elizabeth" aria-label="Query">
+      <button class="btn pri" id="go">Search</button>
+    </div>
+    <div class="chips" id="methods"></div>
+    <div class="chips" id="samples"></div>
+    <div id="out" aria-live="polite"></div>
+  </section>
+
+  <section class="panel">
+    <h2>How the four rankers score</h2>
+    <p class="muted">20 queries with hand-judged relevance over the same 200 passages. nDCG@10 rewards putting the most relevant passage high, MRR@10 looks at the first relevant hit, recall@10 is how many of the relevant passages made the top ten.</p>
+    <div id="bench"><p class="muted">Loading...</p></div>
+  </section>
+
+  <section class="panel notes"><h2>What this does and does not show</h2><ul>
+    <li>The corpus is 200 passages (about 340 characters each) taken from one public-domain novel. Different text would give different numbers.</li>
+    <li>The 20 queries and their relevance labels were written by the same person who wrote the rankers. That makes this a development guard, not an independent benchmark.</li>
+    <li>Passages here are mostly dialogue, so a query about a scene often shares few words with the passage that describes it. Every method scores below 0.5 nDCG@10, and the page says so instead of rounding it up.</li>
+    <li>LSA uses a truncated SVD with <b id="dims">60</b> latent dimensions. It can match paraphrases, and it also blurs passages that talk about similar things.</li>
+    <li>The hybrid ranker fuses BM25 and LSA by reciprocal rank, so it can only reorder what those two already found.</li>
+    <li>No embeddings, no model downloads, no external services: word statistics and one SVD. A real search stack would add stemming, phrases and a learned reranker.</li>
+  </ul></section>
+</main>
+<footer class="wrap foot"><p>A project by Sandeep Sagar &middot; <a href="https://github.com/sandeep-136/searchlab" target="_blank" rel="noopener">source</a> &middot; free hosting, the first load after idle can take up to a minute</p></footer>
+<script src="/static/app.js"></script>
+</body></html>

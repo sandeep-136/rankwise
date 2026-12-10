@@ -1,0 +1,28 @@
+{
+  "notes": [
+    "20 queries written against this 200-passage corpus. Relevance was judged by reading the passages; grade 2 means the passage answers the query, 1 means it is on the same scene or topic.",
+    "The same person wrote the rankers, so this is a development guard and a demo of the metric, not an independent benchmark."
+  ],
+  "queries": [
+    {"q": "Netherfield is taken by a young man of large fortune", "rel": {"1": 2, "0": 1, "8": 1}},
+    {"q": "Elizabeth walks to Netherfield to see her sick sister", "rel": {"84": 2, "87": 2, "81": 1}},
+    {"q": "Miss Bingley criticises Elizabeth's appearance and accomplishments", "rel": {"95": 2, "100": 1, "104": 1}},
+    {"q": "Mr Bennet's sarcastic humour described", "rel": {"7": 2, "173": 1}},
+    {"q": "Mrs Bennet wants a daughter settled at Netherfield", "rel": {"15": 2, "2": 1}},
+    {"q": "Darcy refuses to dance with Elizabeth at the assembly", "rel": {"23": 2, "19": 1, "24": 1}},
+    {"q": "Sir William tries to make Elizabeth dance with Darcy", "rel": {"61": 2, "62": 2}},
+    {"q": "Darcy's pride and what the neighbourhood thinks of it", "rel": {"44": 2, "45": 1, "46": 1}},
+    {"q": "Charlotte advises Jane to show her feelings more", "rel": {"48": 2, "47": 1, "49": 1}},
+    {"q": "Jane falls ill after riding in the rain", "rel": {"81": 2, "78": 1, "82": 1}},
+    {"q": "Elizabeth's opinion of Mr Collins's letter", "rel": {"176": 2, "174": 1, "177": 1}},
+    {"q": "Mr Collins explains why he came and that he means to marry", "rel": {"191": 2, "170": 2}},
+    {"q": "Mr Collins admires Lady Catherine and her patronage", "rel": {"183": 2, "176": 1}},
+    {"q": "Mary reads aloud from a book and is interrupted", "rel": {"187": 2, "189": 1}},
+    {"q": "Wickham is introduced and admired by the ladies", "rel": {"199": 2, "195": 1}},
+    {"q": "the entail of Longbourn explained to the Bennet daughters", "rel": {"172": 2, "173": 2}},
+    {"q": "Miss Bingley is jealous of Elizabeth talking with Darcy", "rel": {"141": 2, "142": 1}},
+    {"q": "Elizabeth teases Darcy about his character", "rel": {"156": 2, "159": 1, "160": 1}},
+    {"q": "Bingley's sisters' opinion of the Meryton assembly", "rel": {"35": 2, "36": 1}},
+    {"q": "Elizabeth does needlework while listening to Miss Bingley", "rel": {"125": 2, "124": 1}}
+  ]
+}
